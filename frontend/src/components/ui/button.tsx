@@ -1,13 +1,5 @@
 import * as React from "react"
-import { Slot } from "@radix-ui/react-slot"
-import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
-
-// I'll skip radix-ui slot for now to avoid extra dependency if not needed, 
-// but standard shadcn/ui uses it. The user didn't ask for shadcn/ui specifically but "Clean UI".
-// I'll implement a simple button component without extra heavy dependencies if possible, 
-// or just standard HTML button with tailwind.
-// Actually, I'll just use a standard button implementation.
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';

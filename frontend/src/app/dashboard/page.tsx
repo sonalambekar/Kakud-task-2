@@ -85,6 +85,7 @@ export default function DashboardPage() {
                             <p className="text-lg font-semibold text-gray-900">{user.email}</p>
                         </div>
 
+
                         <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-6 border border-green-100">
                             <h3 className="text-sm font-medium text-gray-700 mb-1">User ID</h3>
                             <p className="text-lg font-semibold text-gray-900">{user.id}</p>
