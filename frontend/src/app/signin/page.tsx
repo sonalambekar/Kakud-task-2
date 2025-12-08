@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -18,7 +18,7 @@ const signinSchema = z.object({
 
 type SigninFormData = z.infer<typeof signinSchema>;
 
-export default function SigninPage() {
+function SigninForm() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const [error, setError] = useState('');
@@ -111,5 +111,13 @@ export default function SigninPage() {
                 </div>
             </div>
         </div>
+    );
+}
+
+export default function SigninPage() {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <SigninForm />
+        </Suspense>
     );
 }
